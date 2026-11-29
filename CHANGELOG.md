@@ -4,21 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.6.3]
+## [0.7.0]
 
-### Added
-
-- Every release file carries signed build provenance, which `gh attestation verify` checks as `SECURITY.md` describes, and every release a CycloneDX SBOM of its source and the crate file ([wbx-1002](https://github.com/paxel/whiteboxed/issues/14)).
-
-### Changed
-
-- Project files and the library, session and settings files quote text with double quotes instead of single quotes; files from earlier versions load unchanged ([wbx-1006](https://github.com/paxel/whiteboxed/issues/19)).
-
-### Security
-
-- Updated rmcp to 3.11.0 for its unbounded tool schema cache in the Streamable HTTP server transport (RUSTSEC-2026-0461) and two client-side advisories (RUSTSEC-2026-0457, RUSTSEC-2026-0462) ([wbx-1000](https://github.com/paxel/whiteboxed/issues/12)).
-- Updated url to 2.5.9 for a stack overflow in `Url::origin()` (RUSTSEC-2026-0592) and rustix to 1.1.6 for an unsound xattr call (RUSTSEC-2026-0486) ([wbx-1000](https://github.com/paxel/whiteboxed/issues/12)).
-- Project files are read with a YAML parser without unsafe code, instead of the unmaintained C translation unsafe-libyaml (RUSTSEC-2024-0449) ([wbx-1006](https://github.com/paxel/whiteboxed/issues/19)).
+### Internal
+- egui, eframe and epaint_default_fonts 0.35 → 0.37.0, egui_kittest 0.35 → 0.37.0, resvg and usvg 0.48.1 → 0.50.0, rfd 0.17.2 → 0.18.0, base64 0.22 → 0.23.1, skrifa 0.44 → 0.50.0 ([wbx-1008](https://github.com/paxel/whiteboxed/issues/22)).
+- wgpu 29 → 30.0.2, rmcp 3.11 → 3.12.0, vello 0.0.9 → 0.2.0, pollster → 1.0.3 and the other indirect crates to their newest compatible releases; the fuzz crate's lockfile likewise ([wbx-1008](https://github.com/paxel/whiteboxed/issues/22)).
+- Workflow actions: ossf/scorecard-action v2.5.0 → v2.6.0, github/codeql-action v4.39.3 → v4.39.5 ([wbx-1008](https://github.com/paxel/whiteboxed/issues/22)).
 
 ---
 

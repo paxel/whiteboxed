@@ -514,7 +514,7 @@ fn drawn_extent(root: roxmltree::Node, vb: (f32, f32, f32, f32)) -> Option<(f32,
     )
     .ok()?;
     let tree = resvg::usvg::Tree::from_str(&text, &crate::export::options()).ok()?;
-    let b = tree.root().abs_stroke_bounding_box();
+    let b = tree.root().abs_stroke_bounding_box()?;
     let hundredths = |v: f32| (v * 100.0).round() / 100.0;
     let tight = (
         hundredths(b.x() + vb.0),

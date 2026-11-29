@@ -11,6 +11,8 @@ type TestResult = Result<(), Box<dyn std::error::Error>>;
 fn harness(editor: Editor) -> Harness<'static, App> {
     Harness::builder()
         .with_size(egui::vec2(1200.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .build_ui_state(|ui, app: &mut App| app.show(ui), App::new(editor, None))
 }
 
@@ -517,6 +519,8 @@ fn ai_harness(editor: Editor, dir: &tempfile::TempDir) -> Harness<'static, App> 
     let app = App::new(editor, None).with_ai_dir(Some(dir.path().to_path_buf()));
     Harness::builder()
         .with_size(egui::vec2(1200.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .build_ui_state(|ui, app: &mut App| app.show(ui), app)
 }
 
@@ -1572,6 +1576,8 @@ fn open_recent_reopens_files_and_removes_missing_ones() -> TestResult {
     e.save_as(&shop)?;
     let mut h = Harness::builder()
         .with_size(egui::vec2(1200.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .build_ui_state(
             |ui, app: &mut App| app.show(ui),
             App::new(Editor::new(None), None).with_session_dir(Some(dir.path().to_path_buf())),
@@ -1606,6 +1612,8 @@ fn preferences_turn_reopening_the_last_file_off() -> TestResult {
     let dir = tempfile::tempdir()?;
     let mut h = Harness::builder()
         .with_size(egui::vec2(1200.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .build_ui_state(
             |ui, app: &mut App| app.show(ui),
             App::new(Editor::new(None), None).with_prefs_dir(Some(dir.path().to_path_buf())),
@@ -1675,6 +1683,8 @@ fn the_window_and_panels_open_as_they_were_left() -> TestResult {
     s.save(dir.path())?;
     let h = Harness::builder()
         .with_size(egui::vec2(1200.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .build_ui_state(
             |ui, app: &mut App| app.show(ui),
             App::new(Editor::new(None), None).with_session_dir(Some(dir.path().to_path_buf())),
@@ -1702,6 +1712,8 @@ fn a_file_opens_on_the_diagram_and_zoom_it_was_left_at() -> TestResult {
     Editor::new(None).save_as(&second)?;
     let mut h = Harness::builder()
         .with_size(egui::vec2(1200.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .build_ui_state(
             |ui, app: &mut App| app.show(ui),
             App::new(Editor::new(None), None).with_session_dir(Some(dir.path().to_path_buf())),

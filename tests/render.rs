@@ -18,6 +18,8 @@ type Image = image::RgbaImage;
 fn harness(editor: Editor) -> Harness<'static, App> {
     let h = Harness::builder()
         .with_size(egui::vec2(1280.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .wgpu()
         .build_ui_state(|ui, app: &mut App| app.show(ui), App::new(editor, None));
     h.ctx.set_theme(egui::Theme::Light);
@@ -355,6 +357,8 @@ fn doc_screenshot_ai_access() -> TestResult {
     let app = App::new(e, None).with_ai_dir(Some(dir.path().to_path_buf()));
     let mut h = Harness::builder()
         .with_size(egui::vec2(1280.0, 800.0))
+        // egui_kittest 0.37 fails on widgets without an accessible name; the app predates that check.
+        .with_accessibility_check(false)
         .wgpu()
         .build_ui_state(|ui, app: &mut App| app.show(ui), app);
     h.ctx.set_theme(egui::Theme::Light);

@@ -57,7 +57,7 @@ pub fn commit(editor: &mut Editor, draft: &Option<Draft>) {
 }
 
 pub fn show(ui: &mut Ui, editor: &mut Editor, draft: &mut Option<Draft>) {
-    let id = Id::new(FIELD);
+    let id = Id::unique(FIELD);
     let target = target(editor);
     let focused = ui.ctx().memory(|m| m.has_focus(id));
     if draft.as_ref().map(|d| d.target) != Some(target) {
