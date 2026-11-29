@@ -68,7 +68,7 @@ pub fn show(ctx: &Context, project: &str, occasion: Occasion) -> Option<Choice> 
         .fill(Color32::WHITE)
         .inner_margin(28.0)
         .corner_radius(14.0);
-    let modal = egui::Modal::new(Id::new("unsaved-changes"))
+    let modal = egui::Modal::new(Id::unique("unsaved-changes"))
         .frame(frame)
         .backdrop_color(Color32::from_black_alpha(140))
         .show(ctx, |ui| {

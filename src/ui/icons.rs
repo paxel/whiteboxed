@@ -1,7 +1,7 @@
 //! Painted icon buttons. egui's default font has no arrow glyphs, so the undo and
 //! redo arrows are drawn: an arc over the top with an arrowhead at one end.
 
-use egui::{Pos2, Response, Sense, Shape, Stroke, Ui, WidgetInfo, WidgetType, vec2};
+use egui::{Pos2, Response, Role, Sense, Shape, Stroke, Ui, WidgetInfo, vec2};
 
 use super::canvas::ACCENT;
 
@@ -22,7 +22,7 @@ pub fn history_button(ui: &mut Ui, which: History, enabled: bool) -> Response {
         Sense::hover()
     };
     let (rect, resp) = ui.allocate_exact_size(vec2(26.0, 20.0), sense);
-    resp.widget_info(|| WidgetInfo::labeled(WidgetType::Button, enabled, label));
+    resp.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, label));
     let resp = resp.on_hover_text(tip);
     if !ui.is_rect_visible(rect) {
         return resp;

@@ -48,7 +48,7 @@ pub fn show(
     // Every opening gets its own window id: egui 0.35 keeps a window where it was
     // shown before and ignores `current_pos` for title-bar windows.
     egui::Window::new(title)
-        .id(Id::new(("popup", salt, serial)))
+        .id(Id::unique(("popup", salt, serial)))
         .collapsible(false)
         .resizable(false)
         .default_width(300.0)
