@@ -1376,11 +1376,7 @@ fn legend_shapes(shapes: &mut Vec<Shape>, at: Pos, entries: &[LegendEntry], look
         color: MUTED,
         align: Align::Left,
     });
-    let key_width = entries
-        .iter()
-        .map(|e| text::width(&e.key, LABEL_SIZE))
-        .fold(0.0, f32::max)
-        + 12.0;
+    let key_width = crate::layout::legend_indent(entries.iter().map(|e| e.key.as_str()));
     let mut y = at.y + LEGEND_LINE * 1.5;
     for entry in entries {
         shapes.push(Shape::Text {

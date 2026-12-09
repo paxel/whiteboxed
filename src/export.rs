@@ -168,7 +168,7 @@ fn shape_svg(out: &mut String, shape: &Shape) {
                 r#"<text x="{:.1}" y="{:.1}" font-family="{}" font-weight="{}" font-size="{size}" text-anchor="{anchor}" fill="{color}">{}</text>"#,
                 pos.x,
                 baseline(pos.y, *size),
-                text::FAMILY,
+                text::SVG_FAMILIES,
                 text::WEIGHT,
                 escape(content)
             );

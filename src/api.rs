@@ -742,7 +742,7 @@ fn arc42_tools() -> Vec<ToolInfo> {
         },
         ToolInfo {
             name: "export_docs",
-            description: "Write images, one arc42 text file per diagram and an index into a folder; with html: true also one clickable HTML document with everything. The user must allow the folder: the first call for a new folder asks them and fails; call again after they agreed.",
+            description: "Write images (SVG and PNG as the project's export settings say), one arc42 text file per diagram and an index into a folder; with html: true also one clickable HTML document with everything. The user must allow the folder: the first call for a new folder asks them and fails; call again after they agreed.",
             schema: schema::<ExportArgs>(),
         },
         ToolInfo {
@@ -1234,7 +1234,12 @@ fn export_docs(editor: &mut Editor, a: ExportArgs) -> ApiResult<Output> {
         ApiFormat::Asciidoc => DocFormat::AsciiDoc,
         ApiFormat::Markdown => DocFormat::Markdown,
     };
+    // The images follow the project's export settings, as File > Export… does.
+    let saved = editor.project.export.clone().unwrap_or_default();
     let choice = crate::model::ExportChoice {
+        svg: saved.svg,
+        png: saved.png,
+        png_scale: saved.png_scale,
         text: Some(format),
         html: a.html,
         ..crate::model::ExportChoice::default()

@@ -319,6 +319,16 @@ pub struct LookSample {
 }
 
 pub const LEGEND_LINE: f32 = 17.0;
+
+/// Where the legend's texts start: after the widest key, wide enough for the keys in
+/// a wider fallback font too (an SVG read without the embedded font).
+pub fn legend_indent<'a>(keys: impl Iterator<Item = &'a str>) -> f32 {
+    keys.map(|key| text::width(key, LABEL_SIZE))
+        .fold(0.0, f32::max)
+        * text::FALLBACK_WIDTH
+        + 12.0
+}
+
 const LEGEND_GAP: f32 = 18.0;
 const LEGEND_MIN_WIDTH: f32 = 420.0;
 
@@ -1989,14 +1999,12 @@ fn build(
     // The legend goes below everything, as wide as the diagram (or a readable
     // minimum), with long texts wrapped.
     let legend_width = bounds.width().max(LEGEND_MIN_WIDTH) - 2.0 * PAD;
+    let indent = legend_indent(legend_keys.iter().map(|(key, _)| key.as_str()));
     let legend: Vec<LegendEntry> = legend_keys
         .into_iter()
-        .map(|(key, full)| {
-            let indent = text::width(&format!("{key}  "), LABEL_SIZE);
-            LegendEntry {
-                lines: wrap(&full, (legend_width - indent).max(120.0), LABEL_SIZE),
-                key,
-            }
+        .map(|(key, full)| LegendEntry {
+            lines: wrap(&full, (legend_width - indent).max(120.0), LABEL_SIZE),
+            key,
         })
         .collect();
     // Every line look in use, once, by name, drawn in the plain line colour.
