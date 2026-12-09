@@ -410,6 +410,37 @@ fn export_asks_once_per_folder_and_stays_inside_it() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn export_writes_only_the_images_the_project_asks_for() -> TestResult {
+    let mut e = Editor::new(None);
+    shop(&mut e)?;
+    e.project.export = Some(whiteboxed::model::ExportChoice {
+        png: false,
+        ..whiteboxed::model::ExportChoice::default()
+    });
+    let dir = tempfile::tempdir()?;
+    e.allow_ai_export(dir.path())?;
+    let args = json!({"folder": dir.path().to_string_lossy(), "format": "markdown"});
+    call(&mut e, "export_docs", args.clone())?;
+    assert!(dir.path().join("context.svg").exists());
+    assert!(!dir.path().join("context.png").exists());
+    // PNG only: the SVG stays away and the text points at the PNG.
+    e.project.export = Some(whiteboxed::model::ExportChoice {
+        svg: false,
+        png_scale: 1,
+        ..whiteboxed::model::ExportChoice::default()
+    });
+    let png_only = tempfile::tempdir()?;
+    e.allow_ai_export(png_only.path())?;
+    let args = json!({"folder": png_only.path().to_string_lossy(), "format": "markdown"});
+    call(&mut e, "export_docs", args)?;
+    assert!(png_only.path().join("context.png").exists());
+    assert!(!png_only.path().join("context.svg").exists());
+    let text = std::fs::read_to_string(png_only.path().join("context.md"))?;
+    assert!(text.contains("context.png"), "{text}");
+    Ok(())
+}
+
 #[cfg(unix)]
 #[test]
 fn export_never_follows_symlinks_out_of_the_allowed_folder() -> TestResult {
