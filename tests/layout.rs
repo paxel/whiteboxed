@@ -366,6 +366,44 @@ fn long_legend_entries_wrap_to_the_diagram_width() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn svg_legends_leave_room_for_a_wider_fallback_font() -> TestResult {
+    let mut p = Project::new();
+    let a = p.add_block(None, &spec("A", BlockKind::Component))?;
+    let (_, rel) = p.connect_new(
+        a,
+        Side::Right,
+        &spec("B", BlockKind::Component),
+        Direction::Out,
+        "manage hooks: create, test, rotate secret, list deliveries, redeliver",
+    )?;
+    p.set_relation_short(rel, "manage hooks")?;
+    let l = render(&p, None);
+    let svg = export::to_svg(&scene::scene(&l));
+    // Every text names fallbacks after the embedded font.
+    assert!(
+        svg.contains(r#"font-family="Ubuntu, 'DejaVu Sans', Arial, sans-serif""#),
+        "{svg}"
+    );
+    assert!(!svg.contains(r#"font-family="Ubuntu""#));
+    // The legend's text starts far enough after its key for DejaVu Sans, which sets
+    // it about 17 % wider than Ubuntu Light.
+    let x_of = |text: &str| -> Option<f32> {
+        // The legend comes last in the picture.
+        let end = svg.rfind(&format!(">{text}</text>"))?;
+        let start = svg[..end].rfind("<text x=\"")? + "<text x=\"".len();
+        let len = svg[start..].find('"')?;
+        svg[start..start + len].parse().ok()
+    };
+    let key = x_of("manage hooks").ok_or("key")?;
+    let entry = l.legend.first().ok_or("entry")?;
+    let first = entry.lines.first().ok_or("line")?;
+    let text = x_of(first).ok_or("text")?;
+    let wide = whiteboxed::text::width("manage hooks", layout::LABEL_SIZE) * 1.17;
+    assert!(text - key > wide + 4.0, "key at {key}, text at {text}");
+    Ok(())
+}
+
 /// Writes a diagram with shortened texts and a legend to `target/legend.png`.
 #[test]
 #[ignore]

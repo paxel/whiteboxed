@@ -6,8 +6,14 @@ use std::sync::OnceLock;
 use skrifa::instance::{LocationRef, Size};
 use skrifa::{FontRef, MetadataProvider};
 
-/// Font family name to put into SVG files.
+/// Font family name the PNG render asks for: the embedded font.
 pub const FAMILY: &str = "Ubuntu";
+/// Font families to put into SVG files: the embedded font first, then fallbacks for
+/// a reader that does not have it.
+pub const SVG_FAMILIES: &str = "Ubuntu, 'DejaVu Sans', Arial, sans-serif";
+/// How much wider than the embedded font a fallback may set a text; room the legend
+/// keeps so a key does not run into its text.
+pub const FALLBACK_WIDTH: f32 = 1.25;
 pub const WEIGHT: u16 = 300;
 
 pub fn font_data() -> &'static [u8] {
