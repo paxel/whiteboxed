@@ -39,17 +39,10 @@ the missing approvers and stale-review dismissal, so it stays below maximal."""
 [[IgnoredAlerts]]
 tool = "Scorecard"
 rule = "MaintainedID"
-ignoreUntil = 2027-01-05
+ignoreUntil = 2027-05-22
 reason = """The repository was created on 2026-10-07; Scorecard flags every repository younger \
-than 90 days, whatever its activity. The finding ends by itself on 2027-01-05."""
-
-[[IgnoredAlerts]]
-tool = "Scorecard"
-rule = "SASTID"
-ignoreUntil = 2027-01-05
-reason = """Scorecard counts only pull requests merged with SAST; the first commits of the \
-repository were pushed directly. CodeQL and SonarQube Cloud run on every push and pull \
-request, and the finding clears once changes arrive through pull requests."""
+than 90 days, whatever its activity. The finding ends by itself on 2027-01-05; the entry \
+lasts longer, because one past its date fails every pull request."""
 
 [[IgnoredAlerts]]
 tool = "Scorecard"
